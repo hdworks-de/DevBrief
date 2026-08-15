@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="DevBrief turns rough software project notes into a polished LinkedIn career brief."
+    />
+    <title>DevBrief</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar" aria-label="Main">
+        <a class="brand" href="#top" aria-label="DevBrief home">
+          <span class="brand-mark" aria-hidden="true">DB</span>
+          <span>
+            <strong>DevBrief</strong>
+            <small>LinkedIn toolbox for developers</small>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Page sections">
+          <a href="#studio">Studio</a>
+          <a href="#output">Output</a>
+          <a href="#quality">Quality</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow">Project notes in. Career brief out.</p>
+            <h1 id="hero-title">Turn engineering work into a clear public story.</h1>
+            <p class="hero-lead">
+              DevBrief helps software engineers convert rough project notes into
+              posts, carousel outlines, featured blurbs, and profile copy that sound
+              clear without losing the technical substance.
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#studio">Open Studio</a>
+              <button class="button secondary" type="button" data-action="load-example">
+                Load Example
+              </button>
+            </div>
+          </div>
+
+          <aside class="preview-board" aria-label="Generated content preview">
+            <p class="panel-label">Preview</p>
+            <div class="signal-card large">
+              <p>Brief signal</p>
+              <strong>Clear value, credible proof, reusable content.</strong>
+            </div>
+            <div class="mini-grid">
+              <div class="signal-card">
+                <p>Audience fit</p>
+                <strong id="heroAudienceScore">86%</strong>
+              </div>
+              <div class="signal-card">
+                <p>Proof density</p>
+                <strong id="heroProofScore">72%</strong>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="workspace" id="studio" aria-labelledby="studio-title">
+          <div class="section-heading">
+            <p class="eyebrow">Studio</p>
+            <h2 id="studio-title">Shape the raw material.</h2>
+          </div>
+
+          <form class="input-panel" id="projectForm">
+            <label>
+              <span>Project name</span>
+              <input
+                id="projectName"
+                name="projectName"
+                type="text"
+                maxlength="80"
+                placeholder="DevBrief"
+                autocomplete="off"
+              />
+            </label>
+
+            <div class="field-grid">
+              <label>
+                <span>Audience</span>
+                <select id="audience" name="audience">
+                  <option value="recruiters">Recruiters</option>
+                  <option value="engineers">Software engineers</option>
+                  <option value="founders">Founders and product people</option>
+                  <option value="platform">Platform teams</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Tone</span>
+                <select id="tone" name="tone">
+                  <option value="clear">Clear and professional</option>
+                  <option value="technical">Technical and precise</option>
+                  <option value="concise">Concise and direct</option>
+                  <option value="reflective">Reflective and personal</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              <span>Rough project notes</span>
+              <textarea
+                id="notes"
+                name="notes"
+                rows="11"
+                placeholder="Paste rough notes: what you built, tech stack, hardest problem, result, and what you learned."
+              ></textarea>
+            </label>
+
+            <div class="toolbar" aria-label="Studio actions">
+              <button class="button primary" type="submit">Generate Kit</button>
+              <button class="button secondary" type="button" data-action="load-example">
+                Load Example
+              </button>
+              <button class="button ghost" type="button" data-action="clear-form">Clear</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="results" id="output" aria-labelledby="output-title">
+          <div class="section-heading">
+            <p class="eyebrow">Output</p>
+            <h2 id="output-title">A career brief you can actually use.</h2>
+          </div>
+
+          <div class="metrics" aria-label="Portfolio readiness metrics">
+            <article>
+              <span id="clarityScore">0</span>
+              <p>Clarity</p>
+            </article>
+            <article>
+              <span id="proofScore">0</span>
+              <p>Proof</p>
+            </article>
+            <article>
+              <span id="readinessScore">0</span>
+              <p>Ready score</p>
+            </article>
+          </div>
+
+          <div class="output-panel">
+            <div class="tabs" role="tablist" aria-label="Generated sections">
+              <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="post">
+                Post
+              </button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-tab="carousel">
+                Carousel
+              </button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-tab="featured">
+                Featured
+              </button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-tab="headline">
+                Headline
+              </button>
+            </div>
+
+            <div class="output-actions">
+              <button class="button secondary" type="button" data-action="copy-output">Copy Current</button>
+            </div>
+
+            <pre id="generatedOutput" tabindex="0">Add project notes and generate your first kit.</pre>
+          </div>
+        </section>
+
+        <section class="quality" id="quality" aria-labelledby="quality-title">
+          <div class="section-heading">
+            <p class="eyebrow">Quality model</p>
+            <h2 id="quality-title">What the generator optimizes for.</h2>
+          </div>
+
+          <div class="quality-grid">
+            <article>
+              <h3>Signal before noise</h3>
+              <p>
+                The output prioritizes problem, implementation, result, and learning
+                instead of vague hype.
+              </p>
+            </article>
+            <article>
+              <h3>Reusable formats</h3>
+              <p>
+                One set of notes becomes multiple LinkedIn-ready assets with a
+                consistent narrative.
+              </p>
+            </article>
+            <article>
+              <h3>Engineer-friendly voice</h3>
+              <p>
+                The copy stays grounded in technical decisions, constraints, and
+                trade-offs.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

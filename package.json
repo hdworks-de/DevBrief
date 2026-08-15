@@ -1,0 +1,25 @@
+{
+  "name": "devbrief",
+  "version": "0.1.0",
+  "description": "A developer-focused LinkedIn toolbox for turning rough project notes into a polished career brief.",
+  "type": "module",
+  "private": false,
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "check": "node --check src/contentEngine.js && node --check src/sampleData.js && node --check src/app.js && node --check scripts/serve.mjs",
+    "test": "node --test",
+    "verify": "npm run check && npm test"
+  },
+  "keywords": [
+    "linkedin",
+    "portfolio",
+    "developer-tools",
+    "personal-branding",
+    "content-generator"
+  ],
+  "author": "HendrikD2005",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
